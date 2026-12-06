@@ -18,8 +18,10 @@
           <h1>Leave Mail Helper</h1>
         </div>
         <div class="header-actions">
+          <button id="header-calendar-btn" class="secondary-btn" title="Open Calendar">📅 Calendar</button>
+          <button id="header-settings-btn" class="secondary-btn" title="Open Settings">⚙️ Settings</button>
           <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">🌙</button>
-          <button id="profile-btn" class="secondary-btn">👤 <span id="current-profile-name">Default</span></button>
+          <button id="profile-btn" class="secondary-btn" style="display:none;">👤 <span id="current-profile-name">Default</span></button>
         </div>
       </div>
       <nav class="app-nav">
@@ -40,15 +42,6 @@
             <div class="card">
               <h2>1. Leave Details</h2>
               
-              <!-- One-sentence AI generator feature (Phase 1.5) -->
-              <div class="one-sentence-box" style="background: var(--primary-light); padding: 12px; border-radius: 8px; margin-bottom: 15px; border: 1px dashed var(--primary);">
-                <label for="ai-one-sentence" style="font-weight: 600; font-size: 0.9rem; color: var(--primary); display: block; margin-bottom: 5px;">✨ Generate full email from one sentence</label>
-                <div style="display: flex; gap: 8px;">
-                  <input type="text" id="ai-one-sentence" placeholder="e.g. Taking 2 days off next Monday for fever...">
-                  <button id="ai-generate-btn" class="btn" style="white-space: nowrap;">Generate</button>
-                </div>
-              </div>
-
               <div class="form-row">
                 <div class="form-group">
                   <label for="leave-type">Leave Type</label>
@@ -153,7 +146,6 @@
                 <button id="add-custom-reason-btn" class="primary-btn">Add</button>
               </div>
               
-              <!-- Tone Switcher & Polish Buttons (Phase 1.3 & 1.4) -->
               <div class="tone-polish-row" style="margin-top: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 <div style="flex: 1; min-width: 150px;">
                   <label for="tone-select" style="font-size: 0.85rem; font-weight: 500; margin-bottom: 3px; display: block;">Tone Switch:</label>
@@ -295,10 +287,21 @@
       </section>
     </main>
   </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-root" class="modal-backdrop" style="display: none;">
+    <div class="modal-card" id="modal-content-box">
+      <!-- Dynamic modal content goes here -->
+    </div>
+  </div>
+
   <script src="app.js"></script>
   <script src="calculator.js"></script>
   <script src="reasons.js"></script>
   <script src="templates.js"></script>
   <script src="sender.js"></script>
+  <script src="Modal.jsx"></script>
+  <script src="Calendar.jsx"></script>
+  <script src="Settings.jsx"></script>
 </body>
 </html>
