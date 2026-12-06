@@ -39,6 +39,16 @@
             <!-- Card 1: Leave Details -->
             <div class="card">
               <h2>1. Leave Details</h2>
+              
+              <!-- One-sentence AI generator feature (Phase 1.5) -->
+              <div class="one-sentence-box" style="background: var(--primary-light); padding: 12px; border-radius: 8px; margin-bottom: 15px; border: 1px dashed var(--primary);">
+                <label for="ai-one-sentence" style="font-weight: 600; font-size: 0.9rem; color: var(--primary); display: block; margin-bottom: 5px;">✨ Generate full email from one sentence</label>
+                <div style="display: flex; gap: 8px;">
+                  <input type="text" id="ai-one-sentence" placeholder="e.g. Taking 2 days off next Monday for fever...">
+                  <button id="ai-generate-btn" class="btn" style="white-space: nowrap;">Generate</button>
+                </div>
+              </div>
+
               <div class="form-row">
                 <div class="form-group">
                   <label for="leave-type">Leave Type</label>
@@ -118,8 +128,9 @@
             <!-- Card 2: Reason Selection -->
             <div class="card">
               <h2>2. Reason for Leave</h2>
-              <div class="reasons-search-wrap">
+              <div class="reasons-search-wrap" style="display: flex; gap: 8px;">
                 <input type="text" id="reason-search" placeholder="Search reasons...">
+                <button id="voice-input-btn" class="icon-btn" title="Voice input (Speech to Text)" style="flex-shrink: 0;">🎤</button>
               </div>
               <div class="reason-categories">
                 <button class="cat-tab active" data-cat="Health">Health</button>
@@ -141,6 +152,23 @@
                 <input type="text" id="custom-reason-input" placeholder="Add your own reason...">
                 <button id="add-custom-reason-btn" class="primary-btn">Add</button>
               </div>
+              
+              <!-- Tone Switcher & Polish Buttons (Phase 1.3 & 1.4) -->
+              <div class="tone-polish-row" style="margin-top: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 150px;">
+                  <label for="tone-select" style="font-size: 0.85rem; font-weight: 500; margin-bottom: 3px; display: block;">Tone Switch:</label>
+                  <select id="tone-select">
+                    <option value="formal">Formal</option>
+                    <option value="friendly">Friendly</option>
+                    <option value="short">Very Short</option>
+                    <option value="urgent">Urgent</option>
+                  </select>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: flex-end; padding-top: 20px;">
+                  <button id="improve-reason-btn" class="secondary-btn" style="white-space: nowrap;">✨ Improve Reason</button>
+                </div>
+              </div>
+
               <div class="form-group" style="margin-top: 15px;">
                 <label for="reason-text">Detailed / Final Reason</label>
                 <textarea id="reason-text" rows="3" placeholder="Select chips above or type custom reason here..."></textarea>
@@ -229,4 +257,48 @@
                 </div>
                 <div class="form-group">
                   <label for="sig-phone">Phone Number</label>
-                  <input type="text" id="sig-phone" placeholder=\
+                  <input type="text" id="sig-phone" placeholder="Phone Number">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: LIVE PREVIEW & SEND -->
+          <div class="compose-preview-col">
+            <div class="card sticky-card">
+              <h2>Email Preview</h2>
+              <div class="form-group">
+                <label for="email-subject">Subject Line</label>
+                <input type="text" id="email-subject" readonly>
+              </div>
+              <div class="form-group">
+                <label for="email-preview-body">Email Body</label>
+                <textarea id="email-preview-body" rows="14" readonly></textarea>
+              </div>
+              <div class="preview-actions">
+                <button id="copy-email-btn" class="btn">📋 Copy Email</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OTHER TABS PLACEHOLDERS -->
+      <section id="tab-history" class="tab-content">
+        <div class="card"><h2>Leave History & Tracker</h2><p>History and tracker coming in Phase 3.</p></div>
+      </section>
+      <section id="tab-calendar" class="tab-content">
+        <div class="card"><h2>Calendar View</h2><p>Calendar views coming in Phase 2 & 3.</p></div>
+      </section>
+      <section id="tab-settings" class="tab-content">
+        <div class="card"><h2>Settings & Profiles</h2><p>Profiles and settings coming in Phase 4.</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script src="calculator.js"></script>
+  <script src="reasons.js"></script>
+  <script src="templates.js"></script>
+  <script src="sender.js"></script>
+</body>
+</html>
