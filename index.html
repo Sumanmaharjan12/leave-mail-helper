@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave Mail Helper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-wrapper">
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-area">
+          <span class="logo-icon">✉️</span>
+          <h1>Leave Mail Helper</h1>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">🌙</button>
+          <button id="profile-btn" class="secondary-btn">👤 <span id="current-profile-name">Default</span></button>
+        </div>
+      </div>
+      <nav class="app-nav">
+        <button class="nav-tab active" data-tab="compose">Compose</button>
+        <button class="nav-tab" data-tab="history">History & Tracker</button>
+        <button class="nav-tab" data-tab="calendar">Calendar</button>
+        <button class="nav-tab" data-tab="settings">Settings</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <!-- COMPOSE TAB -->
+      <section id="tab-compose" class="tab-content active">
+        <div class="compose-grid">
+          <!-- LEFT COLUMN: INPUTS -->
+          <div class="compose-inputs-col">
+            <!-- Card 1: Leave Details -->
+            <div class="card">
+              <h2>1. Leave Details</h2>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="leave-type">Leave Type</label>
+                  <select id="leave-type">
+                    <option value="Casual Leave">Casual Leave</option>
+                    <option value="Sick Leave">Sick Leave</option>
+                    <option value="Annual Leave">Annual Leave</option>
+                    <option value="Emergency Leave">Emergency Leave</option>
+                    <option value="Maternity/Paternity">Maternity/Paternity</option>
+                    <option value="Work From Home">Work From Home</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="calendar-system">Calendar System</label>
+                  <select id="calendar-system">
+                    <option value="AD">AD (English)</option>
+                    <option value="BS">BS (Nepali)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="start-date">Start Date</label>
+                  <input type="date" id="start-date">
+                </div>
+                <div class="form-group">
+                  <label for="end-date">End Date</label>
+                  <input type="date" id="end-date">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>
+                    <input type="checkbox" id="half-day-toggle"> Half Day Leave
+                  </label>
+                </div>
+                <div class="form-group half-day-options-group" style="display: none;">
+                  <select id="half-day-session">
+                    <option value="morning">Morning Half</option>
+                    <option value="afternoon">Afternoon Half</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>
+                    <input type="checkbox" id="exclude-weekends" checked> Exclude Weekends
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label for="country-select">Country Holidays</label>
+                  <select id="country-select">
+                    <option value="none">None</option>
+                    <option value="Nepal">Nepal</option>
+                    <option value="India">India</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Leave Summary Card -->
+              <div class="summary-card" id="leave-summary-box">
+                <div class="summary-item">
+                  <span class="summary-label">Total Days:</span>
+                  <span id="summary-days" class="summary-value">0</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Resume Work:</span>
+                  <span id="summary-resume" class="summary-value">-</span>
+                </div>
+              </div>
+              <div id="validation-warnings" class="warnings-container"></div>
+            </div>
+
+            <!-- Card 2: Reason Selection -->
+            <div class="card">
+              <h2>2. Reason for Leave</h2>
+              <div class="reasons-search-wrap">
+                <input type="text" id="reason-search" placeholder="Search reasons...">
+              </div>
+              <div class="reason-categories">
+                <button class="cat-tab active" data-cat="Health">Health</button>
+                <button class="cat-tab" data-cat="Family">Family</button>
+                <button class="cat-tab" data-cat="Personal">Personal</button>
+                <button class="cat-tab" data-cat="Emergency">Emergency</button>
+                <button class="cat-tab" data-cat="Work">Work</button>
+                <button class="cat-tab" data-cat="Festivals">Festivals</button>
+                <button class="cat-tab" data-cat="Favorites">⭐ Saved</button>
+              </div>
+              <div id="recently-used-reasons" class="recent-reasons-row" style="display:none;">
+                <span class="recent-label">Recent:</span>
+                <div id="recent-chips-container" class="chips-flex"></div>
+              </div>
+              <div id="reason-chips-container" class="chips-grid">
+                <!-- Populated by reasons.js -->
+              </div>
+              <div class="custom-reason-add">
+                <input type="text" id="custom-reason-input" placeholder="Add your own reason...">
+                <button id="add-custom-reason-btn" class="primary-btn">Add</button>
+              </div>
+              <div class="form-group" style="margin-top: 15px;">
+                <label for="reason-text">Detailed / Final Reason</label>
+                <textarea id="reason-text" rows="3" placeholder="Select chips above or type custom reason here..."></textarea>
+              </div>
+            </div>
+
+            <!-- Card 3: Recipients & Email Settings -->
+            <div class="card">
+              <h2>3. Recipients & Sign-off</h2>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="recipient-to">To (Manager Email)</label>
+                  <input type="email" id="recipient-to" placeholder="manager@company.com">
+                </div>
+                <div class="form-group">
+                  <label for="recipient-cc">CC (HR / Team)</label>
+                  <input type="text" id="recipient-cc" placeholder="hr@company.com, peer@company.com">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="manager-name">Manager Name</label>
+                  <input type="text" id="manager-name" placeholder="e.g. John Smith">
+                </div>
+                <div class="form-group">
+                  <label for="greeting-style">Greeting Style</label>
+                  <select id="greeting-style">
+                    <option value="name">Dear [Manager Name],</option>
+                    <option value="sir-madam">Dear Sir/Madam,</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="closing-style">Closing Sign-off</label>
+                  <select id="closing-style">
+                    <option value="Regards">Regards,</option>
+                    <option value="Sincerely">Sincerely,</option>
+                    <option value="Thanks">Thanks & Regards,</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Handover & Signature -->
+            <div class="card">
+              <h2>4. Handover & Signature</h2>
+              <div class="form-group">
+                <label>
+                  <input type="checkbox" id="enable-handover"> Include Handover Notes
+                </label>
+              </div>
+              <div id="handover-section" style="display:none;">
+                <div class="form-group">
+                  <label for="handover-tasks">Pending Tasks / Status</label>
+                  <textarea id="handover-tasks" rows="2" placeholder="List tasks requiring attention..."></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="handover-person">Person Covering</label>
+                    <input type="text" id="handover-person" placeholder="Colleague Name">
+                  </div>
+                  <div class="form-group">
+                    <label for="handover-contact">Emergency Contact</label>
+                    <input type="text" id="handover-contact" placeholder="Phone / WhatsApp">
+                  </div>
+                </div>
+              </div>
+
+              <hr class="divider">
+              <h3>Your Signature Details</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sig-name">Your Name</label>
+                  <input type="text" id="sig-name" placeholder="Alex Johnson">
+                </div>
+                <div class="form-group">
+                  <label for="sig-designation">Designation</label>
+                  <input type="text" id="sig-designation" placeholder="Software Engineer">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sig-department">Department</label>
+                  <input type="text" id="sig-department" placeholder="Engineering">
+                </div>
+                <div class="form-group">
+                  <label for="sig-phone">Phone Number</label>
+                  <input type="text" id="sig-phone" placeholder=\

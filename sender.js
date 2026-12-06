@@ -1,0 +1,3 @@
+document.addEventListener('DOMContentLoaded', () => { initSenderModule(); }); function initSenderModule() { const copyBtn = document.getElementById('copy-email-btn'); if (copyBtn) { copyBtn.addEventListener('click', () => { const subject = document.getElementById('email-subject')?.value || ''; const body = document.getElementById('email-preview-body')?.value || ''; navigator.clipboard.writeText(`Subject: ${subject}
+
+${body}`).then(() => { alert('Email copied to clipboard!'); }); }); } console.log('Sender module loaded cleanly.'); }

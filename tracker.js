@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded', () => { initTrackerModule(); }); function initTrackerModule() { let history = JSON.parse(localStorage.getItem('leave_history') || '[]'); console.log('Tracker module loaded with history count:', history.length); }
